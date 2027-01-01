@@ -275,17 +275,16 @@
 })();
 </script>
   <audio id="musique" src="musique.mp3" loop preload="auto"></audio>
-<button id="son" style="position:fixed;top:14px;right:14px;z-index:10;background:rgba(0,0,0,.35);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer">🔇 son</button>
 <script>
 (function () {
-  var a = document.getElementById("musique"), b = document.getElementById("son");
-  function maj() { b.textContent = a.paused ? "🔇 son" : "🔊 son"; }
-  b.addEventListener("click", function () { a.paused ? a.play() : a.pause(); });
-  a.addEventListener("play", maj); a.addEventListener("pause", maj);
-  document.addEventListener("pointerdown", function (e) {
-    if (e.target !== b && a.paused) a.play().catch(function () {});
-  }, { once: true });
+  var a = document.getElementById("musique");
+  a.volume = 0.8;
+  function go() { a.play().catch(function () {}); }
+  go();
+  document.addEventListener("pointerdown", go, { once: true });
+  document.addEventListener("keydown", go, { once: true });
 })();
+</script>
 </script>
 </body>
 </html>
