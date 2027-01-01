@@ -288,4 +288,46 @@
 </script>
 </script>
 </body>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+#env{position:fixed;width:72px;height:48px;margin:-24px 0 0 -36px;z-index:10;cursor:pointer;animation:fl 1s steps(2) infinite}
+@keyframes fl{50%{transform:translateY(-4px)}}
+#env i{position:absolute;display:block}
+#eb{inset:0;background:#f4d9a8;box-shadow:0 0 0 3px #2a0a14,4px 4px 0 3px #2a0a14}
+#ep{left:6px;right:6px;top:4px;height:40px;background:#fff;box-shadow:0 0 0 3px #2a0a14;z-index:1;transition:transform .6s .5s steps(5)}
+#ef{inset:0;background:#e8c48a;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:2}
+#el{left:0;right:0;top:0;height:28px;background:#c9a06a;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;z-index:3;transition:transform .6s steps(4),z-index 0s .3s}
+#eh{left:50%;top:9px;margin-left:-5px;font:10px "Press Start 2P",monospace;color:#c2183a;z-index:4}
+#env.open #el{transform:scaleY(-1);z-index:0}
+#env.open #eh{display:none}
+#env.open #ep{transform:translateY(-28px)}
+#ci{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:10px;font:9px "Press Start 2P",monospace;color:#ffd166;text-shadow:2px 2px 0 #2a0a14;white-space:nowrap;animation:bn 1s steps(2) infinite}
+@keyframes bn{50%{margin-bottom:16px}}
+#env.open #ci{display:none}
+#lv{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(16,6,10,.85);padding:18px}
+#lv.on{display:flex}
+#lc{max-width:440px;max-height:85vh;overflow:auto;background:#fff3f5;color:#2a0a14;font:11px/2 "Press Start 2P",monospace;padding:22px;box-shadow:0 0 0 4px #2a0a14,0 0 0 8px #c2183a,8px 8px 0 8px #2a0a14}
+#lv.on #lc{animation:rv .9s steps(10) both}
+@keyframes rv{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+#lt{margin:0 0 14px;white-space:pre-wrap}
+#lc small{display:block;text-align:right;color:#c2183a;font-size:9px}
+</style>
+<div id="env"><div id="ci">CLIQUE ICI ▼</div><i id="eb"></i><i id="ep"></i><i id="ef"></i><i id="el"></i><i id="eh">♥</i></div>
+<div id="lv"><div id="lc"><p id="lt"></p><small>▶ toucher pour fermer</small></div></div>
+<script>
+(function () {
+  var TEXTE = "Bonne année à toi, j'espère que cette année sera remplie de réussite, de bonheur, santé et beaucoup d'argent. J'espère que tout ira mieux pour toi et que tu atteindras tes objectifs ainsi que le bac. N'essaye pas de tout encaisser pour toi sache que tu peux tout partager pour moi, j'ferai de mon mieux pour être présent. J'espère qu'on finira l'année ensemble et que tu me partageras tout tes problèmes, j'suis pas doué pour les mots du coup tiens tes fleurs.";
+  var e = document.getElementById("env"), lv = document.getElementById("lv"), lt = document.getElementById("lt"), cv = document.querySelector("canvas"), timer;
+  function pos() { var r = cv.getBoundingClientRect(); e.style.left = (r.left + r.width / 2) + "px"; e.style.top = (r.top + r.height * 0.84) + "px"; }
+  pos(); window.addEventListener("resize", pos); setTimeout(pos, 300);
+  e.onclick = function () {
+    e.classList.add("open");
+    setTimeout(function () {
+      lv.classList.add("on"); lt.textContent = ""; var i = 0; clearInterval(timer);
+      timer = setInterval(function () { lt.textContent = TEXTE.slice(0, ++i); if (i >= TEXTE.length) clearInterval(timer); }, 40);
+    }, 1300);
+  };
+  lv.onclick = function () { lv.classList.remove("on"); clearInterval(timer); setTimeout(function () { e.classList.remove("open"); }, 300); };
+})();
+</script>
 </html>
