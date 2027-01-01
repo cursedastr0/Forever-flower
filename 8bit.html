@@ -279,6 +279,7 @@
 (function () {
   var a = document.getElementById("musique");
   a.volume = 0.8;
+  a. addEventListener("loadedmetadata", function () { a.currentTime = 4; })
   function go() { a.play().catch(function () {}); }
   go();
   document.addEventListener("pointerdown", go, { once: true });
